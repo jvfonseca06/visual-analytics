@@ -6,6 +6,7 @@ import { atualizarGraficos } from "./charts/index.js";
 const status = document.querySelector("#status");
 const seletor = document.querySelector("#temporada");
 const rotuloClube = document.querySelector("#clube-selecionado");
+const botaoLimpar = document.querySelector("#limpar-selecao");
 
 const estado = { dados: null, clube: null };
 
@@ -102,8 +103,16 @@ function renderizar() {
     ? `Clube em destaque: ${estado.clube}`
     : "";
 
+  // Exibe o botão somente quando existe um clube selecionado
+  botaoLimpar.hidden = !estado.clube;
+
   // Atualiza os indicadores do clube selecionado
   atualizarIndicadoresClube();
+  // Limpa a seleção do clube
+  botaoLimpar.addEventListener("click", () => {
+    estado.clube = null;
+    renderizar();
+  });
 }
 
 async function carregarTemporada(conexao, temporada) {

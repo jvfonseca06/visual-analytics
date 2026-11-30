@@ -531,3 +531,42 @@ select {
 .secao-clube .cartao-valor {
   color: var(--verde-claro);
 }
+
+/* =========================================
+   BOTÃO PARA LIMPAR A SELEÇÃO
+========================================= */
+
+.botao-limpar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 12px;
+  padding: 9px 16px;
+
+  background: transparent;
+  color: var(--verde-claro);
+
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botao-limpar span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.botao-limpar:hover {
+  background: rgba(67, 197, 158, 0.1);
+  border-color: var(--verde);
+}
+
+.botao-limpar[hidden] {
+  display: none;
+}
