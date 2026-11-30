@@ -1,36 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Sistema interativo para explorar e analisar o Campeonato Brasileiro."
+    />
+
     <title>Brasileirão Analytics</title>
-    <style>
-        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f5f6f8; color: #222; }
-        header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-        h1 { margin: 0; font-size: 24px; }
-        .painel { background: #fff; border: 1px solid #e3e3e3; border-radius: 8px; padding: 12px 16px; }
-        .painel h2 { font-size: 15px; margin: 0 0 8px; }
-        .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 16px; }
-        .larga { grid-column: 1 / -1; }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Brasileirão Analytics</h1>
-        <label>Temporada <select id="temporada"></select></label>
-        <span id="clube-selecionado"></span>
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+      <div class="marca">
+        <div class="marca-simbolo">BA</div>
+
+        <div>
+          <h1>BRASILEIRÃO <span>ANALYTICS</span></h1>
+          <p>Visual Analytics do futebol brasileiro</p>
+        </div>
+      </div>
+
+      <div class="status-sistema">
+        <span class="status-ponto"></span>
         <span id="status">Aguardando inicialização...</span>
+      </div>
     </header>
 
-    <div id="indicadores"></div>
+    <main class="conteudo">
+      <!-- Apresentação e filtro -->
+      <section class="apresentacao">
+        <div class="apresentacao-texto">
+          <span class="etiqueta">CENTRAL DE ANÁLISE</span>
 
-    <div class="grade">
-        <section class="painel"><h2>Tabela de classificação</h2><div id="grafico-classificacao"></div></section>
-        <section class="painel"><h2>Ataque x defesa</h2><div id="grafico-ataque-defesa"></div></section>
-        <section class="painel"><h2>Casa x fora</h2><div id="grafico-casa-fora"></div></section>
-        <section class="painel"><h2>Corrida de pontos</h2><div id="grafico-corrida"></div></section>
-    </div>
+          <h2>O campeonato além do placar.</h2>
+
+          <p>
+            Explore os números, compare o desempenho dos clubes e descubra os
+            padrões do Campeonato Brasileiro.
+          </p>
+        </div>
+
+        <div class="filtro-temporada">
+          <label for="temporada">TEMPORADA</label>
+          <select id="temporada"></select>
+        </div>
+      </section>
+
+      <!-- Clube selecionado -->
+      <div
+        id="clube-selecionado"
+        class="clube-selecionado"
+        aria-live="polite"
+      ></div>
+
+      <!-- Indicadores -->
+      <section class="secao">
+        <div class="titulo-secao">
+          <div>
+            <span class="etiqueta">VISÃO GERAL</span>
+            <h2>Números da temporada</h2>
+          </div>
+        </div>
+
+        <div id="indicadores"></div>
+
+        <!-- Indicadores do clube selecionado -->
+        <section id="secao-indicadores-clube" class="secao secao-clube" hidden>
+          <div class="titulo-secao">
+            <div>
+              <span class="etiqueta">ANÁLISE INDIVIDUAL</span>
+              <h2 id="titulo-clube">Desempenho do clube</h2>
+              <p>Indicadores do clube selecionado na temporada.</p>
+            </div>
+
+            <span class="numero-secao">CLUBE EM DESTAQUE</span>
+          </div>
+
+          <div id="indicadores-clube" class="cartoes"></div>
+        </section>
+      </section>
+
+      <!-- Classificação -->
+      <section class="secao">
+        <div class="titulo-secao">
+          <div>
+            <span class="etiqueta">DESEMPENHO DOS CLUBES</span>
+            <h2>Classificação do campeonato</h2>
+            <p>
+              Analise a posição e o desempenho de cada clube. Clique em um time
+              para destacá-lo nas outras visualizações.
+            </p>
+          </div>
+
+          <span class="numero-secao">01 / CLASSIFICAÇÃO</span>
+        </div>
+
+        <article class="painel painel-principal">
+          <div id="grafico-classificacao"></div>
+        </article>
+      </section>
+
+      <!-- Comparações -->
+      <section class="secao">
+        <div class="titulo-secao">
+          <div>
+            <span class="etiqueta">COMPARAÇÃO</span>
+            <h2>Entenda o desempenho</h2>
+            <p>
+              Investigue as características ofensivas e defensivas e compare o
+              rendimento dentro e fora de casa.
+            </p>
+          </div>
+        </div>
+
+        <div class="grade-graficos">
+          <article class="painel">
+            <div class="titulo-grafico">
+              <span>02</span>
+              <h3>Ataque x Defesa</h3>
+            </div>
+
+            <p class="descricao-grafico">
+              Relação entre gols marcados e gols sofridos.
+            </p>
+
+            <div id="grafico-ataque-defesa"></div>
+          </article>
+
+          <article class="painel">
+            <div class="titulo-grafico">
+              <span>03</span>
+              <h3>Casa x Fora</h3>
+            </div>
+
+            <p class="descricao-grafico">
+              Compare os pontos conquistados como mandante e visitante.
+            </p>
+
+            <div id="grafico-casa-fora"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Evolução -->
+      <section class="secao">
+        <div class="titulo-secao">
+          <div>
+            <span class="etiqueta">EVOLUÇÃO DO CAMPEONATO</span>
+            <h2>A corrida pelos pontos</h2>
+            <p>
+              Acompanhe a evolução da pontuação dos clubes durante a competição.
+            </p>
+          </div>
+
+          <span class="numero-secao">04 / EVOLUÇÃO</span>
+        </div>
+
+        <article class="painel painel-principal">
+          <div id="grafico-corrida"></div>
+        </article>
+      </section>
+
+      <!-- Orientações -->
+      <section class="secao">
+        <div class="titulo-secao">
+          <div>
+            <span class="etiqueta">EXPLORE O SISTEMA</span>
+            <h2>Como utilizar o painel</h2>
+          </div>
+        </div>
+
+        <div class="grade-orientacoes">
+          <article class="orientacao">
+            <span>01</span>
+            <h3>Escolha a temporada</h3>
+            <p>
+              Selecione o ano que deseja analisar no filtro localizado no início
+              da página.
+            </p>
+          </article>
+
+          <article class="orientacao">
+            <span>02</span>
+            <h3>Explore os gráficos</h3>
+            <p>
+              Passe o cursor sobre os elementos para consultar informações
+              detalhadas.
+            </p>
+          </article>
+
+          <article class="orientacao">
+            <span>03</span>
+            <h3>Selecione um clube</h3>
+            <p>
+              Clique nos elementos interativos para destacar um clube nas
+              visualizações relacionadas.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Fonte dos dados -->
+      <section class="secao fonte-dados">
+        <span class="etiqueta">TRANSPARÊNCIA DOS DADOS</span>
+        <h2>Sobre esta análise</h2>
+
+        <p>
+          O sistema utiliza dados de partidas do Campeonato Brasileiro,
+          armazenados localmente e consultados no navegador por meio do
+          DuckDB-Wasm.
+        </p>
+
+        <p>
+          A fonte original, os atributos utilizados e as limitações da base
+          devem ser considerados na interpretação dos resultados.
+        </p>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+      <div>
+        <strong>BRASILEIRÃO ANALYTICS</strong>
+        <p>Explorando o futebol através dos dados.</p>
+      </div>
+
+      <span>Desenvolvido com D3.js e DuckDB-Wasm</span>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
-</body>
+  </body>
 </html>
