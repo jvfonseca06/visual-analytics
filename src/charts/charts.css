@@ -1,0 +1,21 @@
+.dica { position: absolute; pointer-events: none; opacity: 0; z-index: 10; max-width: 240px;
+  background: #222; color: #fff; padding: 8px 10px; border-radius: 6px;
+  font: 13px/1.4 system-ui, sans-serif; transition: opacity .15s; }
+svg text { font: 12px system-ui, sans-serif; fill: #333; }
+.eixo .domain { display: none; }
+.eixo .tick line { stroke: #e3e3e3; }
+.clube { cursor: pointer; }
+.clube .fundo { fill: transparent; }
+.clube:hover .fundo { fill: rgba(0, 0, 0, .05); }
+.valor { font-weight: 600; }
+.cab, .quadrante, .titulo-eixo { fill: #777; font-size: 11px; }
+.sigla { font-size: 10px; font-weight: 600; text-anchor: middle; }
+.media { stroke: #888; stroke-dasharray: 5 4; }
+.haste { stroke: #c9ced6; stroke-width: 3; }
+.rotulo-fim { font-weight: 700; }
+.alvo { cursor: pointer; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.cartao { display: flex; flex-direction: column; padding: 14px 16px; background: #fff;
+  border: 1px solid #e3e3e3; border-radius: 8px; }
+.cartao-valor { font: 700 28px system-ui, sans-serif; color: #222; }
+.cartao-rotulo { font: 13px system-ui, sans-serif; color: #666; }

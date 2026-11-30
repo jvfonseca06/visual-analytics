@@ -1,15 +1,35 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brasileirão Analytics</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f5f6f8; color: #222; }
+        header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+        h1 { margin: 0; font-size: 24px; }
+        .painel { background: #fff; border: 1px solid #e3e3e3; border-radius: 8px; padding: 12px 16px; }
+        .painel h2 { font-size: 15px; margin: 0 0 8px; }
+        .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 16px; }
+        .larga { grid-column: 1 / -1; }
+    </style>
 </head>
 <body>
-    <h1>Brasileirão Analytics</h1>
+    <header>
+        <h1>Brasileirão Analytics</h1>
+        <label>Temporada <select id="temporada"></select></label>
+        <span id="clube-selecionado"></span>
+        <span id="status">Aguardando inicialização...</span>
+    </header>
 
-    <p id="status">Aguardando inicialização...</p>
+    <div id="indicadores"></div>
+
+    <div class="grade">
+        <section class="painel"><h2>Tabela de classificação</h2><div id="grafico-classificacao"></div></section>
+        <section class="painel"><h2>Ataque x defesa</h2><div id="grafico-ataque-defesa"></div></section>
+        <section class="painel"><h2>Casa x fora</h2><div id="grafico-casa-fora"></div></section>
+        <section class="painel"><h2>Corrida de pontos</h2><div id="grafico-corrida"></div></section>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
 </body>
